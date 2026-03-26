@@ -12,8 +12,4 @@ import { ModalControllerService } from './services/modal-controller.service';
 })
 export class AppComponent {
   private readonly modalControllerService = inject(ModalControllerService);
-
-  openModal(){
-    this.modalControllerService.openEditTaskModal();
-  }
 }

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ModalControllerService } from '../../services/modal-controller.service';
+import { TaskService } from '../../services/task.service';
 
 @Component({
   selector: 'app-welcome-section',
@@ -8,9 +9,16 @@ import { ModalControllerService } from '../../services/modal-controller.service'
   styleUrl: './welcome-section.component.css'
 })
 export class WelcomeSectionComponent {
-  private readonly _modalControllerService = inject(ModalControllerService)
+  private readonly _modalControllerService = inject(ModalControllerService);
+  private readonly _taskSercive = inject(TaskService);
 
   openNewTaskModal(){
-    this._modalControllerService.openNewTaskModal();
+    const dialogRef = this._modalControllerService.openNewTaskModal();
+
+    dialogRef.closed.subscribe((taskForm)=>{
+      if(taskForm != undefined){
+        this._taskSercive.addTask(taskForm);
+      }
+    })
   }
 }
