@@ -17,14 +17,20 @@ export class ModalControllerService{
 
     openNewTaskModal(){
         return this._dialog.open(TaskFormModalComponent,{
-            ...this.modalSizeOptions
+            ...this.modalSizeOptions,
+            data:{
+                mode: 'create'
+            }
+            
         });
     }
 
-
     openEditTaskModal(){
         return this._dialog.open(TaskFormModalComponent,{
-            ...this.modalSizeOptions
+            ...this.modalSizeOptions,
+            data:{
+                mode: 'edit'
+            }
         });
     }
 
